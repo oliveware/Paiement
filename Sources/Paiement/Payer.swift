@@ -66,7 +66,10 @@ public struct PayerView: View {
             }
             if selection != .vide {
                 HStack  {
-                    Button("annuler", action:{selection = .vide})
+                    Button("annuler", action:{
+                        selection = .vide
+                        cancel = true
+                    })
                     
                     if versement.checked {
                         Spacer()
