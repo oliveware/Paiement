@@ -11,13 +11,16 @@ import SwiftUI
 
 public struct EtrePayéView: View {
     @State private var selection: TypeVersement = .vide
+    @EnvironmentObject var versement: Versement
     
     public init() {}
     
     public var body:some View {
         VStack {
             HStack (spacing:25){
-           //    Text("Recette").font(.title2).foregroundColor(.green)
+                if selection == .vide {
+                    Text("Recette").font(.title2).foregroundColor(.green)
+                }
                 Spacer()
                 Button(action:{selection = .prelevement})
                 {Label("Prélèvement", systemImage: "airport.express")}.buttonStyle(.plain)
@@ -57,7 +60,19 @@ public struct EtrePayéView: View {
             default:
                 Text("")
             }
-        }
+            
+            if selection != .vide {
+                HStack  {
+                    Button("annuler", action:{selection = .vide})
+                    
+                    if versement.checked {
+                        Spacer()
+                        Button("valider", action:{})
+                    }
+                }.padding(.horizontal,50)
+                .padding(.vertical, 20)
+            }
+        }.padding()
     }
 }
 

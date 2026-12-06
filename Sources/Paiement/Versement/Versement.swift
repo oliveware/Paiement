@@ -29,6 +29,7 @@ public final class Versement: Identifiable, ObservableObject {
     
     
     var isNaN: Bool { id == "0" || operation.isNaN}
+    var checked: Bool { id != "0" && operation.checked}
    // var depense: String {operation.depense}
    // var recette: String {operation.recette}
     func tiers(_ recette: Bool) -> String {

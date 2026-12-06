@@ -11,13 +11,16 @@ import Putex
 
 public struct PayerView: View {
     @State private var selection: TypeVersement = .vide
+    @EnvironmentObject var versement: Versement
     
     public init() {}
     
     public var body:some View {
         VStack {
             HStack (spacing:25){
-             //   Text("Dépense").font(.title2).foregroundColor(.red)
+                if selection == .vide {
+                    Text("Dépense").font(.title2).foregroundColor(.red)
+                }
                 Spacer()
                 Button(action:{selection = .prelevement})
                 {Label("Prélèvement", systemImage: "airport.express")}.buttonStyle(.plain)
@@ -31,14 +34,14 @@ public struct PayerView: View {
                 Button(action:{selection = .especes})
                 {Label("Expèces", systemImage: "banknote")}.buttonStyle(.plain)
                 Spacer()
-            /*
-             Button(action:{selection = .transfert})
-             { Label("Transfert", systemImage: "arrow.left.and.right")}.buttonStyle(.plain)
-             Button(action:{selection = .bourse})
-                {Label("Bourse", systemImage: "arrow.trianglehead.2.counterclockwise")}.buttonStyle(.plain)
-                Button(action:{selection = .banque})
-                {Label("Banque", systemImage: "bolt.house")}.buttonStyle(.plain)
-              */
+                /*
+                 Button(action:{selection = .transfert})
+                 { Label("Transfert", systemImage: "arrow.left.and.right")}.buttonStyle(.plain)
+                 Button(action:{selection = .bourse})
+                 {Label("Bourse", systemImage: "arrow.trianglehead.2.counterclockwise")}.buttonStyle(.plain)
+                 Button(action:{selection = .banque})
+                 {Label("Banque", systemImage: "bolt.house")}.buttonStyle(.plain)
+                 */
             }.padding()
             switch selection {
             case .prelevement:
@@ -60,12 +63,23 @@ public struct PayerView: View {
             default:
                 Text("")
             }
-        }
+            if selection != .vide {
+                HStack  {
+                    Button("annuler", action:{selection = .vide})
+                    
+                    if versement.checked {
+                        Spacer()
+                        Button("valider", action:{})
+                    }
+                }.padding(.horizontal,50)
+                .padding(.vertical, 20)
+            }
+        }.padding()
     }
 }
 
 struct PayerPreview: View {
-    @StateObject private var versement = Versement("123")
+    @StateObject private var versement = Versement.empty
 
     
     var body: some View {
