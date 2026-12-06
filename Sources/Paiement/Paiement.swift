@@ -10,9 +10,10 @@ import Putex
 
 // un paiement règle une facture de un ou plusieurs achats
 // il est constitué de un ou plusieurs versements.
-public class Paiement : Identifiable {
+public final class Paiement : Identifiable {
  //   public static var prompt = "paiement"
     nonisolated(unsafe) public static var all:[Paiement] = []
+    
     public static func find(_ id:String) -> Paiement {
         var found:Paiement?
         for item in all {

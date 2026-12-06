@@ -1,6 +1,15 @@
 {
-  "originHash" : "105b3e0dafa2866d9de7cb14bc4668ddc01102dd5b3331294e5f2ef5679264aa",
+  "originHash" : "981affbad32ecd74881cbf11e53b214b1679cb8b219d44e3151008e3d5a29369",
   "pins" : [
+    {
+      "identity" : "caxosca",
+      "kind" : "remoteSourceControl",
+      "location" : "http://github.com/oliveware/Caxosca",
+      "state" : {
+        "branch" : "main",
+        "revision" : "853429064f47e750863e24f0000fb0ea43e5bb79"
+      }
+    },
     {
       "identity" : "fichiers",
       "kind" : "remoteSourceControl",

@@ -1,6 +1,6 @@
 //
 //  Bourse.swift
-//  VersementReference
+// Paiement
 //
 //  Created by Herve Crespel on 21/10/2026.
 //

@@ -105,7 +105,7 @@ struct TicketCarte : Codable {
 }
 //
 //  TicketCarte.swift
-//  VersementReference
+// Paiement
 //
 //  Created by Herve Crespel on 18/10/2026.
 //

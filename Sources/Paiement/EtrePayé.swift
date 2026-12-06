@@ -1,6 +1,6 @@
 //
 //  Recevoir.swift
-//  VersementReference
+// Paiement
 //
 //  Created by Herve Crespel on 11/11/2026.
 //
@@ -9,10 +9,12 @@ import SwiftUI
 //import Putex
 
 
-struct EtrePayéView: View {
+public struct EtrePayéView: View {
     @State private var selection: TypeVersement = .vide
     
-    var body:some View {
+    public init() {}
+    
+    public var body:some View {
         VStack {
             HStack (spacing:25){
            //    Text("Recette").font(.title2).foregroundColor(.green)

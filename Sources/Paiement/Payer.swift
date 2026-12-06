@@ -1,6 +1,6 @@
 //
 //  Payer.swift
-//  VersementReference
+// Paiement
 //
 //  Created by Herve Crespel on 11/11/2026.
 //
@@ -9,10 +9,12 @@ import SwiftUI
 import Putex
 
 
-struct PayerView: View {
+public struct PayerView: View {
     @State private var selection: TypeVersement = .vide
     
-    var body:some View {
+    public init() {}
+    
+    public var body:some View {
         VStack {
             HStack (spacing:25){
              //   Text("Dépense").font(.title2).foregroundColor(.red)

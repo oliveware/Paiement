@@ -1,13 +1,13 @@
 //
 //  ContentView.swift
-//  Versement
+//  Paiement
 //
 //  Created by Herve Crespel on 24/11/2026.
 //
 
 import SwiftUI
 
-struct ContentView: View {
+struct TestView: View {
     @StateObject private var versement = Versement("123")
     @State var débit: Bool?
     
@@ -46,5 +46,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    TestView().frame(width:900, height:400)
 }
