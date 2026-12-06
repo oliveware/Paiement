@@ -10,7 +10,7 @@ import SwiftUI
 struct TestView: View {
     @StateObject private var versement = Versement("123")
     @State var débit: Bool?
-    @State var cancel = false
+    @State var cancel = true
     
     public init() {}
     
@@ -32,7 +32,7 @@ struct TestView: View {
     }
     var nav: some View {
         HStack {
-            Button("débit", action:{débit = true})
+            Button("débit", action:{cancel = false ; débit = true})
                 .disabled(débit == true)
             if let débit = débit {
                 Spacer()
@@ -41,7 +41,7 @@ struct TestView: View {
                     .foregroundColor(débit ? .red : .green)
                 Spacer()
             }
-            Button("crédit", action:{débit = false})
+            Button("crédit", action:{cancel = false ; débit = false})
                 .disabled(débit == false)
         }.padding(20)
     }
