@@ -5,6 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "Paiement",
+    platforms: [.iOS(.v14),.macOS(.v14)],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
@@ -12,11 +13,16 @@ let package = Package(
             targets: ["Paiement"]
         ),
     ],
+    dependencies: [
+        // Dependencies declare other packages that this package depends on.
+        .package(url: "http://github.com/oliveware/Semantex", branch: "main")
+    ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "Paiement"
+            name: "Paiement",
+            dependencies:["Semantex"]
         ),
 
     ]

@@ -1,0 +1,50 @@
+//
+//  ContentView.swift
+//  Versement
+//
+//  Created by Herve Crespel on 24/11/2026.
+//
+
+import SwiftUI
+
+struct ContentView: View {
+    @StateObject private var versement = Versement("123")
+    @State var débit: Bool?
+    
+    public init() {}
+    
+    public var body: some View {
+        VStack {
+           nav
+            
+            if let débit = débit {
+                Spacer()
+                if débit {
+                    PayerView().environmentObject(versement)
+                } else {
+                    EtrePayéView().environmentObject(versement)
+                }
+                Spacer()
+            }
+        }
+    }
+    var nav: some View {
+        HStack {
+            Button("débit", action:{débit = true})
+                .disabled(débit == true)
+            if let débit = débit {
+                Spacer()
+                Text( débit ? "Dépense" : "Recette")
+                    .font(.title)
+                    .foregroundColor(débit ? .red : .green)
+                Spacer()
+            }
+            Button("crédit", action:{débit = false})
+                .disabled(débit == false)
+        }.padding(20)
+    }
+}
+
+#Preview {
+    ContentView()
+}

@@ -1,0 +1,42 @@
+{
+  "originHash" : "105b3e0dafa2866d9de7cb14bc4668ddc01102dd5b3331294e5f2ef5679264aa",
+  "pins" : [
+    {
+      "identity" : "fichiers",
+      "kind" : "remoteSourceControl",
+      "location" : "http://github.com/oliveware/Fichiers",
+      "state" : {
+        "branch" : "main",
+        "revision" : "70a945b8ec3cb6a77598e8a20ba6e872654c2e2d"
+      }
+    },
+    {
+      "identity" : "putex",
+      "kind" : "remoteSourceControl",
+      "location" : "http://github.com/oliveware/Putex",
+      "state" : {
+        "branch" : "main",
+        "revision" : "31f0690797d986fda7c732793ea3ac3749660c0c"
+      }
+    },
+    {
+      "identity" : "semantex",
+      "kind" : "remoteSourceControl",
+      "location" : "http://github.com/oliveware/Semantex",
+      "state" : {
+        "branch" : "main",
+        "revision" : "c0a5b17dd9f1b423dc2bf8d8dffbae7ee2f4be32"
+      }
+    },
+    {
+      "identity" : "taxionomy",
+      "kind" : "remoteSourceControl",
+      "location" : "http://github.com/oliveware/Taxionomy",
+      "state" : {
+        "branch" : "main",
+        "revision" : "43283f8256f90da82abf66d750f1ad1a0870cf71"
+      }
+    }
+  ],
+  "version" : 3
+}

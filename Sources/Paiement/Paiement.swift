@@ -1,2 +1,138 @@
-// The Swift Programming Language
-// https://docs.swift.org/swift-book
+//
+//  Peiement.swift
+//
+//
+//  Created by Herve Crespel on 11/03/2024.
+//
+
+import Foundation
+import Putex
+
+// un paiement règle une facture de un ou plusieurs achats
+// il est constitué de un ou plusieurs versements.
+public class Paiement : Identifiable {
+ //   public static var prompt = "paiement"
+    nonisolated(unsafe) public static var all:[Paiement] = []
+    public static func find(_ id:String) -> Paiement {
+        var found:Paiement?
+        for item in all {
+            if item.id == id {
+                found = item
+            }
+        }
+        if let paiement = found {
+            return paiement
+        } else {
+            return Paiement()
+        }
+    }
+    
+    public var id: String
+    var justificatif : Justificatif
+    // le motif est dans je justificatif ou dans le premier versement
+    public var motif: String {
+        if versements.count == 1 {
+            versements[0].motif
+        } else {
+            justificatif.label
+        }
+    }
+    // client pour une recette, fournisseur pour une dépense
+    public func tiers(_ recette:Bool) -> String {
+        if versements.count == 1 {
+            versements[0].tiers(recette)
+        } else {
+            justificatif.tiers?.label ?? ""
+        }
+    }
+   // var modalité:ModalitePaiement?
+    var versements: [Versement] = []
+    var num = 0
+    var modele : Versement?
+    
+    public init(_ facture:Justificatif? = nil){
+        let code = Coderef.newcode(.payment)
+        id = code
+        justificatif = facture ?? Justificatif()
+    }
+    
+  /*  func setmono(_ recette:Bool) {
+        let operation = versements[0].operation
+            justificatif.montant = operation.montant
+            justificatif.label = operation.motif
+            if recette {
+                justificatif.tiers = operation.debitlabel
+            } else {
+                justificatif.tiers = operation.creditlabel
+            }
+            versements[0].setoperation(operation)
+    }*/
+    
+    var extensible:Bool {
+        var engagé = 0
+        for versement in versements {
+            let operation = versement.operation
+            engagé += operation.montant.cents
+        }
+        return engagé < justificatif.montant.cents
+    }
+
+    func add() {
+        num += 1
+        versements.append(Versement(id, num))
+    }
+    func delete(_ id:String) {
+        var new : [Versement] = []
+        //var deleted : Versement?
+        for line in versements {
+            if line.id != id {
+                new.append(line)
+            } //else { deleted = line }
+        }
+        versements = new
+    }
+    
+    var restedû:(impayé:Int, engagé:Int) {
+        let nbv = versements.count
+        var payé = 0
+        var engagé = 0
+            if nbv > 0 {
+                for i in 0..<nbv {
+                    let operation = versements[i].operation
+                    if operation.date > JMA(Date.now) {
+                            engagé += operation.montant.cents
+                        } else {
+                            payé += operation.montant.cents
+                        }
+                    
+                }
+            }
+        return (impayé: justificatif.montant.cents - payé - engagé, engagé:engagé)
+        
+    }
+    var partiel: Bool {restedû.impayé > 0}
+    var payé: Bool { restedû.impayé <= 0 && restedû.engagé <= 0}
+    var statut:String {
+        if payé { return "payé" } else {
+            if partiel { return "paiement attendu" } else {
+                return restedû.engagé > 0 ? "" : "impayé"
+            }
+        }
+    }
+    
+    public func détail(_ recette:Bool) -> String {
+        let payé = versements
+        if payé.count == 0 {
+            return "aucun paiement"
+        } else {
+            var desc = ""
+            for i in 0..<payé.count {
+                let operation = payé[i].operation
+                if i > 0 { desc += "\n " }
+                desc +=  operation.detail
+            }
+            return desc
+        }
+    }
+    public var reçu : String {détail(true)}
+}
