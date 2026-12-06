@@ -10,21 +10,23 @@ import SwiftUI
 struct TestView: View {
     @StateObject private var versement = Versement("123")
     @State var débit: Bool?
+    @State var cancel = false
     
     public init() {}
     
     public var body: some View {
         VStack {
-           nav
-            
-            if let débit = débit {
-                Spacer()
-                if débit {
-                    PayerView().environmentObject(versement)
-                } else {
-                    EtrePayéView().environmentObject(versement)
+            if cancel { nav } else {
+                
+                if let débit = débit {
+                    Spacer()
+                    if débit {
+                        PayerView($cancel).environmentObject(versement)
+                    } else {
+                        EtrePayéView($cancel).environmentObject(versement)
+                    }
+                    Spacer()
                 }
-                Spacer()
             }
         }
     }

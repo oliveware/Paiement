@@ -12,8 +12,9 @@ import Putex
 public struct PayerView: View {
     @State private var selection: TypeVersement = .vide
     @EnvironmentObject var versement: Versement
+    @Binding var cancel: Bool
     
-    public init() {}
+    public init(_ cancel:Binding<Bool>) { _cancel = cancel }
     
     public var body:some View {
         VStack {
@@ -80,10 +81,10 @@ public struct PayerView: View {
 
 struct PayerPreview: View {
     @StateObject private var versement = Versement.empty
-
+    @State var cancel = false
     
     var body: some View {
-        PayerView()
+        PayerView($cancel)
             .environmentObject(versement)
 
     }

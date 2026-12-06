@@ -12,8 +12,9 @@ import SwiftUI
 public struct EtrePayéView: View {
     @State private var selection: TypeVersement = .vide
     @EnvironmentObject var versement: Versement
+    @Binding var cancel: Bool
     
-    public init() {}
+    public init(_ cancel:Binding<Bool>) { _cancel = cancel }
     
     public var body:some View {
         VStack {
@@ -79,10 +80,11 @@ public struct EtrePayéView: View {
 struct EtrePayéPreview: View {
     //@StateObject private var versement = Versement("123")
     
-    @StateObject private var versement = Versement("123")
+    @StateObject private var versement = Versement.empty
+    @State var cancel = false
     
     var body: some View {
-        EtrePayéView()
+        EtrePayéView($cancel)
             .environmentObject(versement)
 
     }
