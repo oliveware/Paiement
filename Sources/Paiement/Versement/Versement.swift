@@ -12,6 +12,8 @@ import Combine
 
 public final class Versement: Identifiable, ObservableObject {
     
+    @MainActor public static let empty = Versement("")
+    
     public var id: String = ""
     var operation = OperationBancaire()
     var ticket : TicketCarte?
@@ -26,7 +28,7 @@ public final class Versement: Identifiable, ObservableObject {
     }
     
     
-    var isNaN: Bool { operation.isNaN}
+    var isNaN: Bool { id == "0" || operation.isNaN}
    // var depense: String {operation.depense}
    // var recette: String {operation.recette}
     func tiers(_ recette: Bool) -> String {
