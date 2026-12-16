@@ -15,11 +15,14 @@ import SwiftUI
 
 
 struct BancaireView : View {
-    @EnvironmentObject private var versement: Versement
+    @Binding var versement: Versement
     
     @State private var initial = true
     private var typeversement = TypeVersement.banque
     @State var typetrace = Typetrace.FB
+    
+    init(_ versement:Binding<Versement>) {
+       _versement = versement }
 
     var choix: some View {
         VStack {

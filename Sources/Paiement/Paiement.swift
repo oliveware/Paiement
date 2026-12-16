@@ -6,21 +6,20 @@
 //
 
 import Foundation
+import Caxosca
 import Putex
 
 // un paiement règle une facture de un ou plusieurs achats
 // il est constitué de un ou plusieurs versements.
-public final class Paiement : Identifiable {
+public final class Paiement : Identifiable, ObservableObject, Codable {
  //   public static var prompt = "paiement"
-    nonisolated(unsafe) public static var all:[Paiement] = []
     
-    public static func find(_ id:String) -> Paiement {
+    public static func find(_ id:String) async -> Paiement {
         var found:Paiement?
-        for item in all {
-            if item.id == id {
-                found = item
-            }
-        }
+        let action = await ActionSecrete("V", key:id, type:"P")
+        let data = await action.traiter("cle123")
+        found = try! JSONDecoder().decode(Paiement.self, from: Data(from:data.s as! Decoder))
+
         if let paiement = found {
             return paiement
         } else {
@@ -73,9 +72,9 @@ public final class Paiement : Identifiable {
         var engagé = 0
         for versement in versements {
             let operation = versement.operation
-            engagé += operation.montant.cents
+            engagé += operation.montant
         }
-        return engagé < justificatif.montant.cents
+        return engagé < justificatif.montant
     }
 
     func add() {
@@ -100,15 +99,15 @@ public final class Paiement : Identifiable {
             if nbv > 0 {
                 for i in 0..<nbv {
                     let operation = versements[i].operation
-                    if operation.date > JMA(Date.now) {
-                            engagé += operation.montant.cents
+                    if JMA(operation.date) > JMA(Date.now) {
+                            engagé += operation.montant
                         } else {
-                            payé += operation.montant.cents
+                            payé += operation.montant
                         }
                     
                 }
             }
-        return (impayé: justificatif.montant.cents - payé - engagé, engagé:engagé)
+        return (impayé: justificatif.montant - payé - engagé, engagé:engagé)
         
     }
     var partiel: Bool {restedû.impayé > 0}

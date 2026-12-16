@@ -10,7 +10,7 @@ import Semantex
 import Putex
 import Combine
 
-public final class Versement: Identifiable, ObservableObject {
+struct Versement: Identifiable, Codable {
     
     @MainActor public static let empty = Versement("")
     

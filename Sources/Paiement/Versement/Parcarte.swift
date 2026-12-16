@@ -9,11 +9,13 @@ import SwiftUI
 
 
 struct ParcarteView : View {
-    @EnvironmentObject private var versement: Versement
+    @Binding var versement: Versement
     
     @State var typetrace : Typetrace
     
-    init(_ type:Typetrace) { typetrace = type }
+    init(_ versement:Binding<Versement>, _ type:Typetrace) {
+        _versement = versement
+        typetrace = type }
     
     var body: some View {
             VStack {

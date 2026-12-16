@@ -11,14 +11,14 @@ import Putex
 
 public struct OperationBancaire: Codable {
     
-    var date : JMA
+    var date : String
     var moncompte: String = ""
     var motif : String = ""
-    var montant = Montant()
+    var montant = 0
     var tiers: String = ""
     var comptiers: String = ""
     
-    var isNaN:Bool {motif == "" && montant.isnul}
+    var isNaN:Bool {motif == "" && montant == 0}
     var checked: Bool { tiers != "" || comptiers != "" }
     
     var relevé: Releve?
@@ -34,13 +34,13 @@ public struct OperationBancaire: Codable {
     }
     
     var detail: String {
-        date.astring + "\t" + motif + "\t" + montant.euro
+        date + "\t" + motif + "\t" + montant.euro
     }
     
     // transaction interbancaire qui exécute l'opération
     var tid: String?
     
-    init() {date = JMA(Date.now)}
+    init() {date = ""}
     
    // var isNaN:Bool {motif == "" && montant.isnul}
     //var checked:Bool {debited != nil && credited != nil}

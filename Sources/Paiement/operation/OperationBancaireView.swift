@@ -9,9 +9,8 @@ import Putex
 
 struct OperationBancaireView: View {
     @Binding var operation:OperationBancaire
-   // @State var credited:OperationBancaire.Trace
-  //  @State var debited:OperationBancaire.Trace
-   // var comptes:(labels:[String], iban:[String])
+    @State private var date: JMA
+    @State private var montant: Montant
    
     @State var typetrace : Typetrace
     @State var edition:Bool
@@ -20,6 +19,8 @@ struct OperationBancaireView: View {
     {
         _operation = operation
         typetrace = type
+        date = JMA(operation.wrappedValue.date)
+        montant = Montant(operation.wrappedValue.montant)
         edition = operation.wrappedValue.isNaN
     }
     
@@ -59,14 +60,16 @@ struct OperationBancaireView: View {
         VStack {
             titre
             HStack {
-                JMAPicker($operation.date, "date", {})
+                JMAPicker($date, "date", {})
+                    .onChange(of: date, {operation.date = date.astring})
                 TextField("motif", text:$operation.motif)
             }
             HStack {
                 if typetrace.debit {
                     MonCompteView
                     forward.foregroundColor(.pink)
-                    MontantView($operation.montant)
+                    MontantView($montant)
+                        .onChange(of: montant.cents, {operation.montant = montant.cents})
                     forward.foregroundColor(.green)
                     switch typetrace.lookup {
                     case .mescomptes:       MonCompteView
@@ -77,7 +80,8 @@ struct OperationBancaireView: View {
                 } else {
                     MonCompteView
                     backward.foregroundColor(.green)
-                    MontantView($operation.montant)
+                    MontantView($montant)
+                        .onChange(of: montant.cents, {operation.montant = montant.cents})
                     backward.foregroundColor(.red)
                     switch typetrace.lookup {
                     case .mescomptes:       MonCompteView

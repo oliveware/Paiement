@@ -7,7 +7,7 @@
       "location" : "http://github.com/oliveware/Caxosca",
       "state" : {
         "branch" : "main",
-        "revision" : "853429064f47e750863e24f0000fb0ea43e5bb79"
+        "revision" : "3844b033c0a01727263b4f31f322e7209b0edd03"
       }
     },
     {
@@ -25,7 +25,7 @@
       "location" : "http://github.com/oliveware/Putex",
       "state" : {
         "branch" : "main",
-        "revision" : "31f0690797d986fda7c732793ea3ac3749660c0c"
+        "revision" : "57ba2afe6a85f9e55f55cb5f89bf9f441fac17b0"
       }
     },
     {

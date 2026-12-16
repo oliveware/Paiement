@@ -7,12 +7,14 @@
 
 import SwiftUI
 
-struct TestView: View {
-    @StateObject private var versement = Versement("123")
+struct VersementView: View {
+    @Binding private var versement : Versement
     @State var débit: Bool?
     @State var cancel = true
     
-    public init() {}
+    public init(_ versement:Binding<Versement>) {
+        _versement = versement
+    }
     
     public var body: some View {
         VStack {
@@ -21,14 +23,14 @@ struct TestView: View {
                 if let débit = débit {
                     Spacer()
                     if débit {
-                        PayerView($cancel).environmentObject(versement)
+                       DepenseView($versement, $cancel)
                     } else {
-                        EtrePayéView($cancel).environmentObject(versement)
+                        RecetteView($versement, $cancel)
                     }
                     Spacer()
                 }
             }
-        }
+        } //.onChange(of: cancel, { if cancel == true {débit = nil} } )
     }
     var nav: some View {
         HStack {
@@ -47,6 +49,16 @@ struct TestView: View {
     }
 }
 
+struct VersementPreview: View {
+    @State private var versement = Versement("123")
+    @State var cancel = true
+    
+    var body:some View {
+        VersementView($versement)
+    }
+}
+    
+
 #Preview {
-    TestView().frame(width:900, height:400)
+    VersementPreview().frame(width:900, height:400)
 }
