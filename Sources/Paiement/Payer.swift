@@ -12,7 +12,7 @@ public struct Payer: View {
     @Binding var cancel:Bool
     @State var edition = false
     
-    init(_ cancel:Binding<Bool>) {
+    public init(_ cancel:Binding<Bool>) {
         _cancel = cancel
     }
     

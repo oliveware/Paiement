@@ -31,9 +31,10 @@ struct JustificatifEdit: View {
     
     var body: some View {
         VStack {
-            MontantView($montant, "montant")
-                .onChange(of: montant.cents, {justificatif.montant = montant.cents})
             Form {
+                MontantView($montant, "montant")
+                .onChange(of: montant.cents, {justificatif.montant = montant.cents})
+            
                 TextField("label", text:$justificatif.label)
             //    ContactPicker($justificatif.tiers, "tiers")
 
