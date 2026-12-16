@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct TestView: View {
-    @StateObject var paiement = Paiement()
     @State var débit: Bool?
     @State var cancel = true
     
@@ -24,10 +23,10 @@ struct TestView: View {
                     Spacer()
                     if débit {
                        Payer($cancel)
-                            .environmentObject(paiement)
+                           
                     } else {
                         EtrePayé($cancel)
-                            .environmentObject(paiement)
+                           
                     }
                     Spacer()
                 }
