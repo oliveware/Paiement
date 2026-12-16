@@ -8,7 +8,7 @@
 import SwiftUI
 
 public struct Payer: View {
-    @EnvironmentObject var paiement: Paiement
+    @EnvironmentObject public var paiement: Paiement
     @Binding var cancel:Bool
     @State var edition = false
     
