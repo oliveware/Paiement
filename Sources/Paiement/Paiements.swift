@@ -19,7 +19,7 @@ struct ReferentielPaiement {
         }
         return found
     }
-    func find(_ id:String) -> Versement? {
+ /*   func find(_ id:String) -> Versement? {
         var found: Versement?
         for versement in versements {
             if id == versement.id { found = versement}
@@ -54,7 +54,7 @@ struct ReferentielPaiement {
             update(versement, versements)
         }
     }
-    
+ */
     mutating func update<T:Identifiable>(_ item:T, _ items:[T], _ last:Bool = false) {
         var new : [T] = []
         var found = false

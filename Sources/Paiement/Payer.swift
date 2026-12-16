@@ -14,17 +14,26 @@ public struct Payer: View {
     
     public init(_ cancel:Binding<Bool>) {
         _cancel = cancel
+        if paiement.versements.count == 0 {
+            paiement.versements = [Versement()]
+        }
     }
     
     public var body:some View {
-        VStack {
+        HStack {
             if edition {
-                JustificatifEdit($paiement.justificatif)
-                if paiement.versements.count > 1 {
-                    multi
-                } else { mono }
+                VStack {
+                    JustificatifEdit($paiement.justificatif)
+                    if paiement.versements.count > 1 {
+                        multi
+                    } else { mono }
+                }
+                Button(action:{edition = false})
+                {Image(systemName: "checkmark")}
             } else {
                 show
+                Button(action:{edition = true})
+                {Image(systemName: "pencil")}
             }
         }
     }
@@ -36,13 +45,14 @@ public struct Payer: View {
     }
     
     var mono:some View {
-        VStack {
-            
-        }
+        VersementView($paiement.versements[0])
     }
     var multi:some View {
         VStack {
-            
+            ForEach ( 0..<$paiement.versements.count, id:\.self) {
+                index in
+                VersementView($paiement.versements[index])
+            }
         }
     }
 }

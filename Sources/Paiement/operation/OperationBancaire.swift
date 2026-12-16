@@ -11,6 +11,10 @@ import Putex
 
 public struct OperationBancaire: Codable {
     
+    public static func == (_ a:OperationBancaire, _ b:OperationBancaire) -> Bool {
+        a.date == b.date && a.montant == b.montant && a.motif == b.motif
+    }
+    
     var date : String
     var moncompte: String = ""
     var motif : String = ""

@@ -47,8 +47,8 @@ public final class Paiement : Identifiable, ObservableObject, Codable {
     }
    // var modalité:ModalitePaiement?
     var versements: [Versement] = []
-    var num = 0
-    var modele : Versement?
+   // var num = 0
+    //var modele : Versement?
     
     public init(_ facture:Justificatif? = nil){
         let code = Coderef.newcode(.payment)
@@ -78,16 +78,16 @@ public final class Paiement : Identifiable, ObservableObject, Codable {
     }
 
     func add() {
-        num += 1
-        versements.append(Versement(id, num))
+        versements.append(Versement())
     }
-    func delete(_ id:String) {
+    func delete(_ versement:Versement) {
         var new : [Versement] = []
         //var deleted : Versement?
-        for line in versements {
-            if line.id != id {
-                new.append(line)
-            } //else { deleted = line }
+        for i in 0..<versements.count {
+            let old = versements[i]
+            if !( old == versement) {
+                new.append(old)
+            }
         }
         versements = new
     }

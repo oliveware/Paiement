@@ -1,19 +1,19 @@
 //
-//  ContentView.swift
+//  TestView.swift
 //  Paiement
 //
-//  Created by Herve Crespel on 24/11/2026.
+//  Created by Herve Crespel on 16/12/2026.
 //
 
 import SwiftUI
 
-struct VersementView: View {
-    @Binding private var versement : Versement
+struct TestView: View {
+    @StateObject var paiement = Paiement()
     @State var débit: Bool?
     @State var cancel = true
     
-    public init(_ versement:Binding<Versement>) {
-        _versement = versement
+    public init() {
+       
     }
     
     public var body: some View {
@@ -23,9 +23,11 @@ struct VersementView: View {
                 if let débit = débit {
                     Spacer()
                     if débit {
-                       DepenseView($versement, $cancel)
+                       Payer($cancel)
+                            .environmentObject(paiement)
                     } else {
-                        RecetteView($versement, $cancel)
+                        EtrePayé($cancel)
+                            .environmentObject(paiement)
                     }
                     Spacer()
                 }
@@ -49,16 +51,16 @@ struct VersementView: View {
     }
 }
 
-struct VersementPreview: View {
-    @State private var versement = Versement("123")
+struct TestPreview: View {
+    
     @State var cancel = true
     
     var body:some View {
-        VersementView($versement)
+        TestView()
     }
 }
     
 
 #Preview {
-    VersementPreview().frame(width:900, height:400)
+    TestPreview().frame(width:900, height:400)
 }

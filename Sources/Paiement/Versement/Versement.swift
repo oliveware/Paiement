@@ -10,11 +10,12 @@ import Semantex
 import Putex
 import Combine
 
-struct Versement: Identifiable, Codable {
+struct Versement: Codable {
     
-    @MainActor public static let empty = Versement("")
+    public static func == (_ a:Versement, _ b:Versement) -> Bool {
+        return a.operation == b.operation
+    }
     
-    public var id: String = ""
     var operation = OperationBancaire()
     var ticket : TicketCarte?
     var cheque: Cheque?
@@ -23,13 +24,11 @@ struct Versement: Identifiable, Codable {
     var datevaleur: JMA?
     
     
-    init(_ pid:String, _ num:Int = 0) {
-        id = pid + String(num)
-    }
+    init() {}
     
     
-    var isNaN: Bool { id == "0" || operation.isNaN}
-    var checked: Bool { id != "0" && operation.checked}
+    var isNaN: Bool {  operation.isNaN}
+    var checked: Bool {  operation.checked}
    // var depense: String {operation.depense}
    // var recette: String {operation.recette}
     func tiers(_ recette: Bool) -> String {

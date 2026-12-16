@@ -86,7 +86,7 @@ struct DepenseView: View {
 }
 
 struct DepensePreview: View {
-    @State private var versement = Versement.empty
+    @State private var versement = Versement()
     @State var cancel = false
     
     var body: some View {

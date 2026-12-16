@@ -86,7 +86,7 @@ struct RecetteView: View {
 struct RecettePreview: View {
     //@StateObject private var versement = Versement("123")
     
-    @State private var versement = Versement.empty
+    @State private var versement = Versement()
     @State var cancel = false
     
     var body: some View {
