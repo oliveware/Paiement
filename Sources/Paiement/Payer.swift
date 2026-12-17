@@ -14,9 +14,6 @@ public struct Payer: View {
     
     public init(_ cancel:Binding<Bool>) {
         _cancel = cancel
-        if paiement.versements.count == 0 {
-            paiement.versements = [Versement()]
-        }
     }
     
     public var body:some View {
@@ -26,7 +23,9 @@ public struct Payer: View {
                     JustificatifEdit($paiement.justificatif)
                     if paiement.versements.count > 1 {
                         multi
-                    } else { mono }
+                    } else {
+                        if !paiement.versements.isEmpty { mono }
+                    }
                 }
                 Button(action:{edition = false})
                 {Image(systemName: "checkmark")}
@@ -35,7 +34,9 @@ public struct Payer: View {
                 Button(action:{edition = true})
                 {Image(systemName: "pencil")}
             }
-        }
+        }.onAppear( perform: {if paiement.versements.isEmpty {
+            paiement.versements = [Versement()]
+        }})
     }
     
     var show:some View {
@@ -63,8 +64,11 @@ struct PayerPreview: View {
     
     var body: some View {
         Payer( $cancel)
-
+            .environmentObject(Paiement())
 
     }
 }
 
+#Preview {
+    PayerPreview().frame(width:800, height:400)
+}

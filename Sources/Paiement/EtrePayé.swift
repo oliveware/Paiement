@@ -14,9 +14,6 @@ public struct EtrePayé: View {
     
     public init(_ cancel:Binding<Bool>) {
         _cancel = cancel
-        if paiement.versements.count == 0 {
-            paiement.versements = [Versement()]
-        }
     }
     
     public var body:some View {
@@ -35,7 +32,9 @@ public struct EtrePayé: View {
                 Button(action:{edition = true})
                 {Image(systemName: "pencil")}
             }
-        }
+        }.onAppear( perform: {if paiement.versements.isEmpty {
+            paiement.versements = [Versement()]
+        }})
     }
     
     var show:some View {
@@ -67,6 +66,10 @@ struct EtrePayéPreview: View {
     
     var body: some View {
         EtrePayé( $cancel)
-    
+            .environmentObject(Paiement())
     }
+}
+
+#Preview {
+    EtrePayéPreview().frame(width:800, height:400)
 }
