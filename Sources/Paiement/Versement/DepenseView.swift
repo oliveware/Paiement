@@ -51,7 +51,7 @@ struct DepenseView: View {
     }
     
     var body:some View {
-        if versement.isNaN && selection == .vide {
+        if selection == .vide {
             choix
         } else {
             VStack {
