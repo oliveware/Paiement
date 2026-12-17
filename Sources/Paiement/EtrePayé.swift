@@ -20,7 +20,7 @@ public struct EtrePayé: View {
         HStack(spacing:50) {
             if edition {
                 VStack {
-                    JustificatifEdit($paiement.justificatif)
+                    
                     if paiement.versements.count > 1 {
                         multi
                     } else { mono }
@@ -46,10 +46,13 @@ public struct EtrePayé: View {
     var mono:some View {
         VStack {
             RecetteView($paiement.versements[0], $cancel)
+                .onChange(of: paiement.versements[0].operation.montant, {paiement.justificatif.montant = paiement.versements[0].operation.montant})
+                .onChange(of: paiement.versements[0].operation.motif, {paiement.justificatif.label = paiement.versements[0].operation.motif})
         }
     }
     var multi:some View {
         VStack {
+            JustificatifEdit($paiement.justificatif)
             VStack {
                 ForEach ( 0..<$paiement.versements.count, id:\.self) {
                     index in

@@ -19,12 +19,12 @@ struct DepenseView: View {
         _cancel = cancel
     }
     
-    var body:some View {
+    var choix:some View {
         VStack {
+            if selection == .vide {
+                Text("Dépense").font(.title2).foregroundColor(.red)
+            }
             HStack (spacing:25){
-                if selection == .vide {
-                    Text("Dépense").font(.title2).foregroundColor(.red)
-                }
                 Spacer()
                 Button(action:{selection = .prelevement})
                 {Label("Prélèvement", systemImage: "airport.express")}.buttonStyle(.plain)
@@ -47,41 +47,49 @@ struct DepenseView: View {
                  {Label("Banque", systemImage: "bolt.house")}.buttonStyle(.plain)
                  */
             }.padding()
-            switch selection {
-            case .prelevement:
-                PrelevementView($versement, .PE)
-            case .virement:
-                VirementView($versement, .VE)
-            case .carte:
-                ParcarteView($versement, .DC)
-            case .transfert:
-                TransfertView($versement, .DS)
-            case .cheque:
-                ParchequeView($versement, .QP)
-            case .especes:
-                EnespecesView($versement, .CE)
-            case .banque:
-                BancaireView($versement)
-            case .bourse:
-                BourseView($versement)
-            default:
-                Text("")
-            }
-            if selection != .vide {
-                HStack  {
-                    Button("annuler", action:{
-                        selection = .vide
-                        cancel = true
-                    })
-                    
-                    if versement.checked {
-                        Spacer()
-                        Button("valider", action:{})
-                    }
-                }.padding(.horizontal,50)
-                .padding(.vertical, 20)
-            }
-        }.padding()
+        }
+    }
+    
+    var body:some View {
+        if versement.isNaN && selection == .vide {
+            choix
+        } else {
+            VStack {
+                switch selection {
+                case .prelevement:
+                    PrelevementView($versement, .PE)
+                case .virement:
+                    VirementView($versement, .VE)
+                case .carte:
+                    ParcarteView($versement, .DC)
+                case .transfert:
+                    TransfertView($versement, .DS)
+                case .cheque:
+                    ParchequeView($versement, .QP)
+                case .especes:
+                    EnespecesView($versement, .CE)
+                case .banque:
+                    BancaireView($versement)
+                case .bourse:
+                    BourseView($versement)
+                default:
+                    Text("type de versement inconnu")
+                }
+                Spacer()
+                if selection != .vide {
+                    HStack  {
+                        Button("annuler", action:{
+                            selection = .vide
+                        })
+                        
+                        if versement.checked {
+                            Spacer()
+                            Button("valider", action:{})
+                        }
+                    }.padding(.horizontal,50)
+                }
+            }.padding()
+        }
     }
 }
 

@@ -44,7 +44,7 @@ public struct OperationBancaire: Codable {
     // transaction interbancaire qui exécute l'opération
     var tid: String?
     
-    init() {date = ""}
+    init() {date = JMA(Date.now).astring}
     
    // var isNaN:Bool {motif == "" && montant.isnul}
     //var checked:Bool {debited != nil && credited != nil}

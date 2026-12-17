@@ -20,7 +20,6 @@ public struct Payer: View {
         HStack(spacing:50) {
             if edition {
                 VStack {
-                    JustificatifEdit($paiement.justificatif)
                     if paiement.versements.count > 1 {
                         multi
                     } else {
@@ -50,6 +49,7 @@ public struct Payer: View {
     }
     var multi:some View {
         VStack {
+            JustificatifEdit($paiement.justificatif)
             ForEach ( 0..<$paiement.versements.count, id:\.self) {
                 index in
                 DepenseView($paiement.versements[index], $cancel)

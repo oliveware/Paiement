@@ -68,7 +68,7 @@ struct OperationBancaireView: View {
                 if typetrace.debit {
                     MonCompteView
                     forward.foregroundColor(.pink)
-                    MontantView($montant)
+                    MontantEditor($montant)
                         .onChange(of: montant.cents, {operation.montant = montant.cents})
                     forward.foregroundColor(.green)
                     switch typetrace.lookup {
@@ -80,7 +80,7 @@ struct OperationBancaireView: View {
                 } else {
                     MonCompteView
                     backward.foregroundColor(.green)
-                    MontantView($montant)
+                    MontantEditor($montant)
                         .onChange(of: montant.cents, {operation.montant = montant.cents})
                     backward.foregroundColor(.red)
                     switch typetrace.lookup {
@@ -92,13 +92,12 @@ struct OperationBancaireView: View {
                 }
             }
             if !operation.isNaN {
-                HStack{
-                    ReleveView(Binding<OperationBancaire.Releve>(
+                GroupBox("relevé bancaire"){
+                    ReleveEditor(Binding<OperationBancaire.Releve>(
                         get: {operation.relevé ?? OperationBancaire.Releve()},
                         set: {operation.relevé = $0}
                     ))
-                    Spacer()
-                }
+                }.padding(.top, 20)
             }
         }
     }
@@ -191,9 +190,8 @@ struct OperationBancaireView: View {
 
 struct ReleveView: View {
     @Binding var relevé:OperationBancaire.Releve
-    @State var edition :Bool
     var length = 300
-    
+    @State var edition : Bool
     init(_ relevé:Binding<OperationBancaire.Releve>, _ large:Int = 300) {
         _relevé = relevé
         length = large
@@ -202,20 +200,49 @@ struct ReleveView: View {
     var body:some View {
         HStack {
             if edition {
-                TextField("date", text:$relevé.date).frame(width:90)
-                TextField("libellé", text:$relevé.libellé)
-                    .frame(width:400)
-                TextField("montant en cents", value:$relevé.montant, format:.number)
-                Button(action:{edition = false})
+                ReleveEditor($relevé, length)
+                Button(action:{edition = true})
                 {Image(systemName: "checkmark")}
                     .buttonStyle(.plain)
             } else {
-                Text(relevé.show(length))
+                ReleveShow(relevé, length)
                 Button(action:{edition = true})
                 {Image(systemName: "pencil")}
                     .buttonStyle(.plain)
             }
-        }.frame(width:500, alignment: .leading)
+        }
+    }
+}
+
+struct ReleveEditor: View {
+    @Binding var relevé:OperationBancaire.Releve
+    var length = 500
+    
+    init(_ relevé:Binding<OperationBancaire.Releve>, _ large:Int = 500) {
+        _relevé = relevé
+        length = large
+    }
+    var body:some View {
+        HStack {
+            TextField("date", text:$relevé.date).frame(width:90)
+            TextField("libellé", text:$relevé.libellé)
+                .frame(width:CGFloat(length-200))
+            TextField("montant en cents", value:$relevé.montant, format:.number)
+        }.frame(width:CGFloat(length), alignment: .leading)
+    }
+}
+struct ReleveShow: View {
+    var relevé:OperationBancaire.Releve
+    var length = 500
+    
+    init(_ relevé:OperationBancaire.Releve, _ large:Int = 500) {
+        self.relevé = relevé
+        length = large
+    }
+    var body:some View {
+        HStack {
+                Text(relevé.show(length))
+        }.frame(width:CGFloat(length), alignment: .leading)
     }
 }
     
@@ -225,7 +252,7 @@ struct OperationBancairePreview: View {
     var body: some View {
         OperationBancaireView($operation, .VR)
             .padding()
-            .frame(width:700, height:150)
+            .frame(width:700, height:300)
     }
 }
 

@@ -19,12 +19,12 @@ struct RecetteView: View {
         _cancel = cancel
     }
     
-    var body:some View {
+    var choix:some View {
         VStack {
+            if selection == .vide {
+                Text("Recette").font(.title2).foregroundColor(.green)
+            }
             HStack (spacing:25){
-                if selection == .vide {
-                    Text("Recette").font(.title2).foregroundColor(.green)
-                }
                 Spacer()
                 Button(action:{selection = .prelevement})
                 {Label("Prélèvement", systemImage: "airport.express")}.buttonStyle(.plain)
@@ -38,54 +38,59 @@ struct RecetteView: View {
                 Button(action:{selection = .especes})
                 {Label("Expèces", systemImage: "banknote")}.buttonStyle(.plain)
                 Spacer()
-            /*
-             Button(action:{selection = .transfert})
-             { Label("Transfert", systemImage: "arrow.left.and.right")}.buttonStyle(.plain)
-             Button(action:{selection = .bourse})
-                {Label("Bourse", systemImage: "arrow.trianglehead.2.counterclockwise")}.buttonStyle(.plain)
-                Button(action:{selection = .banque})
-                {Label("Banque", systemImage: "bolt.house")}.buttonStyle(.plain)
-              */
+                /*
+                 Button(action:{selection = .transfert})
+                 { Label("Transfert", systemImage: "arrow.left.and.right")}.buttonStyle(.plain)
+                 Button(action:{selection = .bourse})
+                 {Label("Bourse", systemImage: "arrow.trianglehead.2.counterclockwise")}.buttonStyle(.plain)
+                 Button(action:{selection = .banque})
+                 {Label("Banque", systemImage: "bolt.house")}.buttonStyle(.plain)
+                 */
             }.padding()
-            switch selection {
-            case .prelevement:
-                PrelevementView($versement, .PR)
-            case .virement:
-                VirementView($versement, .VR)
-            case .carte:
-                ParcarteView($versement, .PC)
-            case .transfert:
-                TransfertView($versement, .DS)
-            case .cheque:
-                ParchequeView($versement, .QR)
-            case .especes:
-                EnespecesView($versement, .DE)
-
-            default:
-                Text("")
-            }
-            
-            if selection != .vide {
-                HStack  {
-                    Button("annuler", action:{
-                        selection = .vide
-                        cancel = true
-                    })
+        }
+    }
+    var body:some View {
+        if versement.isNaN && selection == .vide {
+            choix
+        } else {
+            VStack {
+                switch selection {
+                case .prelevement:
+                    PrelevementView($versement, .PR)
+                case .virement:
+                    VirementView($versement, .VR)
+                case .carte:
+                    ParcarteView($versement, .PC)
+                case .transfert:
+                    TransfertView($versement, .DS)
+                case .cheque:
+                    ParchequeView($versement, .QR)
+                case .especes:
+                    EnespecesView($versement, .DE)
                     
-                    if versement.checked {
-                        Spacer()
-                        Button("valider", action:{})
-                    }
-                }.padding(.horizontal,50)
-                .padding(.vertical, 20)
-            }
-        }.padding()
+                default:
+                    Text("type de versement inconnu")
+                }
+                Spacer()
+                
+                if selection != .vide {
+                    HStack  {
+                        Button("annuler", action:{
+                            selection = .vide
+                        })
+                        
+                        if versement.checked {
+                            Spacer()
+                            Button("valider", action:{})
+                        }
+                    }.padding(.horizontal,50)
+                }
+            }.padding()
+        }
     }
 }
 
 struct RecettePreview: View {
-    //@StateObject private var versement = Versement("123")
-    
     @State private var versement = Versement()
     @State var cancel = false
     
