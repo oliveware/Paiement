@@ -51,15 +51,17 @@ struct TestView: View {
 }
 
 struct TestPreview: View {
-    @StateObject var paiement = Paiement()
+    //@StateObject var paiement = Paiement()
     @State var cancel = true
     
     var body:some View {
-        TestView().environmentObject(paiement)
+        TestView()
+            .environmentObject(Paiement())
     }
 }
     
 
 #Preview {
     TestPreview().frame(width:900, height:400)
+        
 }

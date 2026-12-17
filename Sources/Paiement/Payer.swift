@@ -8,7 +8,7 @@
 import SwiftUI
 
 public struct Payer: View {
-    @EnvironmentObject public var paiement: Paiement
+    @EnvironmentObject var paiement: Paiement
     @Binding var cancel:Bool
     @State var edition = false
     
@@ -20,7 +20,7 @@ public struct Payer: View {
     }
     
     public var body:some View {
-        HStack {
+        HStack(spacing:50) {
             if edition {
                 VStack {
                     JustificatifEdit($paiement.justificatif)
@@ -45,13 +45,13 @@ public struct Payer: View {
     }
     
     var mono:some View {
-        VersementView($paiement.versements[0])
+        DepenseView($paiement.versements[0], $cancel)
     }
     var multi:some View {
         VStack {
             ForEach ( 0..<$paiement.versements.count, id:\.self) {
                 index in
-                VersementView($paiement.versements[index])
+                DepenseView($paiement.versements[index], $cancel)
             }
         }
     }
@@ -59,16 +59,12 @@ public struct Payer: View {
 
 struct PayerPreview: View {
     
-    @StateObject private var paiement = Paiement()
     @State var cancel = false
     
     var body: some View {
         Payer( $cancel)
-            .environmentObject(paiement)
+
 
     }
 }
 
-#Preview {
-    PayerPreview().frame(width:700, height:400)
-}
