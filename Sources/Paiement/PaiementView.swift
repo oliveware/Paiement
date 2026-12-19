@@ -57,7 +57,7 @@ struct PaiementView: View {
 
 struct PaiementPreview: View {
     
-    @State var id : Int
+    @State var id : Int?
     var crédit = true
     
     var body:some View {
@@ -72,5 +72,9 @@ struct PaiementPreview: View {
 }
 #Preview ("débit"){
     PaiementPreview(id:2, crédit:false).frame(width:900, height:400)
+        
+}
+#Preview ("new"){
+    PaiementPreview(id:nil, crédit:false).frame(width:900, height:400)
         
 }

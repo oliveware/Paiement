@@ -6,22 +6,24 @@
 //
 
 import SwiftUI
+import Caxosca
 
 public struct EtrePayé: View {
     @Binding var paiement: Paiement
     @Binding var cancel:Bool
     @State var edition = false
+    @State var done : Bool = false
     
     public init(_ paiement:Binding<Paiement>, _ cancel:Binding<Bool>) {
         _paiement = paiement
         _cancel = cancel
+        edition = !paiement.wrappedValue.minimal
     }
     
     public var body:some View {
         HStack(spacing:50) {
             if edition {
                 VStack {
-                    
                     if paiement.versements.count > 1 {
                         multi
                     } else { mono }
@@ -33,9 +35,9 @@ public struct EtrePayé: View {
                 Button(action:{edition = true})
                 {Image(systemName: "pencil")}
             }
-        }/*.onAppear( perform: {if paiement.versements.isEmpty {
+        }.onAppear( perform: {if paiement.versements.isEmpty {
             paiement.versements = [Versement()]
-        }})*/
+        }})
     }
     
     var show:some View {
@@ -60,6 +62,19 @@ public struct EtrePayé: View {
                     RecetteView($paiement.versements[index], $cancel)
                 }
             }
+        }
+    }
+    
+    func enregistrer() async {
+        do {
+            let repo = Repository<Paiement>()
+            if let id = paiement.id {
+                done = try await repo.update(id, paiement, "P")
+            } else {
+                paiement.id = try await repo.create(paiement, "P")
+            }
+        } catch {
+            print( error.localizedDescription)
         }
     }
 }

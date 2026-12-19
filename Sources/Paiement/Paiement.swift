@@ -28,6 +28,9 @@ public struct Paiement : Identifiable, Codable {
     }
     
     public var id: Int?
+    var minimal : Bool {
+        id != nil && justificatif.checked && !versements.isEmpty
+    }
     var justificatif : Justificatif
     // le motif est dans je justificatif ou dans le premier versement
     public var motif: String {
@@ -45,28 +48,15 @@ public struct Paiement : Identifiable, Codable {
             justificatif.tiers?.label ?? ""
         }
     }
-   // var modalité:ModalitePaiement?
+
     var versements: [Versement] = []
-   // var num = 0
-    //var modele : Versement?
+
     
     public init(_ facture:Justificatif? = nil){
       //  let code = Coderef.newcode(.payment)
       //  id = code
         justificatif = facture ?? Justificatif()
     }
-    
-  /*  func setmono(_ recette:Bool) {
-        let operation = versements[0].operation
-            justificatif.montant = operation.montant
-            justificatif.label = operation.motif
-            if recette {
-                justificatif.tiers = operation.debitlabel
-            } else {
-                justificatif.tiers = operation.creditlabel
-            }
-            versements[0].setoperation(operation)
-    }*/
     
     var extensible:Bool {
         var engagé = 0
