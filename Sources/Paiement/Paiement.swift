@@ -11,7 +11,7 @@ import Putex
 
 // un paiement règle une facture de un ou plusieurs achats
 // il est constitué de un ou plusieurs versements.
-public final class Paiement : Identifiable, ObservableObject, Codable {
+public struct Paiement : Identifiable, Codable {
  //   public static var prompt = "paiement"
     
     public static func find(_ id:String) async -> Paiement {
@@ -27,7 +27,7 @@ public final class Paiement : Identifiable, ObservableObject, Codable {
         }
     }
     
-    public var id: String
+    public var id: String?
     var justificatif : Justificatif
     // le motif est dans je justificatif ou dans le premier versement
     public var motif: String {
@@ -77,10 +77,10 @@ public final class Paiement : Identifiable, ObservableObject, Codable {
         return engagé < justificatif.montant
     }
 
-    func add() {
+    mutating func add() {
         versements.append(Versement())
     }
-    func delete(_ versement:Versement) {
+    mutating func delete(_ versement:Versement) {
         var new : [Versement] = []
         //var deleted : Versement?
         for i in 0..<versements.count {

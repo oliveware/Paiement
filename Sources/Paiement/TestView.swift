@@ -8,11 +8,12 @@
 import SwiftUI
 
 struct TestView: View {
+    @Binding var paiement: Paiement
     @State var débit: Bool?
     @State var cancel = true
     
-    public init() {
-       
+    public init(_ paiement:Binding<Paiement>) {
+        _paiement = paiement
     }
     
     public var body: some View {
@@ -22,10 +23,10 @@ struct TestView: View {
                 if let débit = débit {
                     Spacer()
                     if débit {
-                       Payer($cancel)
+                       Payer($paiement, $cancel)
                            
                     } else {
-                        EtrePayé($cancel)
+                        EtrePayé($paiement, $cancel)
                            
                     }
                     Spacer()
@@ -51,12 +52,11 @@ struct TestView: View {
 }
 
 struct TestPreview: View {
-    //@StateObject var paiement = Paiement()
+    @State var paiement = Paiement()
     @State var cancel = true
     
     var body:some View {
-        TestView()
-            .environmentObject(Paiement())
+        TestView($paiement)
     }
 }
     

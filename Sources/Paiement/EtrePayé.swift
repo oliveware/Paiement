@@ -8,11 +8,12 @@
 import SwiftUI
 
 public struct EtrePayé: View {
-    @EnvironmentObject var paiement: Paiement
+    @Binding var paiement: Paiement
     @Binding var cancel:Bool
     @State var edition = false
     
-    public init(_ cancel:Binding<Bool>) {
+    public init(_ paiement:Binding<Paiement>, _ cancel:Binding<Bool>) {
+        _paiement = paiement
         _cancel = cancel
     }
     
@@ -64,12 +65,11 @@ public struct EtrePayé: View {
 }
 
 struct EtrePayéPreview: View {
-
+    @State var paiement = Paiement()
     @State var cancel = false
     
     var body: some View {
-        EtrePayé( $cancel)
-            .environmentObject(Paiement())
+        EtrePayé( $paiement, $cancel)
     }
 }
 

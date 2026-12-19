@@ -6,13 +6,16 @@
 //
 
 import SwiftUI
+import Caxosca
 
 public struct Payer: View {
-    @EnvironmentObject var paiement: Paiement
+    @Binding var paiement: Paiement
     @Binding var cancel:Bool
     @State var edition = false
+    @State var done : Bool = false
     
-    public init(_ cancel:Binding<Bool>) {
+    public init(_ paiement:Binding<Paiement>, _ cancel:Binding<Bool>) {
+        _paiement = paiement
         _cancel = cancel
     }
     
@@ -26,7 +29,10 @@ public struct Payer: View {
                         if !paiement.versements.isEmpty { mono }
                     }
                 }
-                Button(action:{edition = false})
+                Button(action:{
+                    edition = false
+                    Task { await enregistrer() }
+                })
                 {Image(systemName: "checkmark")}
             } else {
                 show
@@ -56,16 +62,27 @@ public struct Payer: View {
             }
         }
     }
+    
+    func enregistrer() async {
+        do {
+            let repo = Repository<Paiement>()
+            if let id = paiement.id {
+                done = try await repo.update(id, paiement, "P")
+            } else {
+                paiement.id = try await repo.create(paiement, "P")
+            }
+        } catch {
+            print( error.localizedDescription)
+        }
+    }
 }
 
 struct PayerPreview: View {
-    
+    @State var paiement = Paiement()
     @State var cancel = false
     
     var body: some View {
-        Payer( $cancel)
-            .environmentObject(Paiement())
-
+        Payer( $paiement, $cancel)
     }
 }
 
