@@ -87,5 +87,5 @@ struct PayerPreview: View {
 }
 
 #Preview {
-    PayerPreview().frame(width:800, height:400)
+    PayerPreview().frame(width:900, height:400)
 }

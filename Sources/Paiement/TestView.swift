@@ -6,14 +6,27 @@
 //
 
 import SwiftUI
+import Caxosca
+
+@MainActor
+final class PaiementRepository: ObservableObject {
+    var paiements: Repository<Paiement>
+    
+    init() {
+        paiements = Repository<Paiement>()
+    }
+}
 
 struct TestView: View {
-    @Binding var paiement: Paiement
+    @StateObject private var repo = PaiementRepository()
+    @State var paiement = Paiement()
     @State var débit: Bool?
     @State var cancel = true
+    @State private var isLoading = false
+    @State var id:String
     
-    public init(_ paiement:Binding<Paiement>) {
-        _paiement = paiement
+    public init(_ id:String) {
+        self.id = id
     }
     
     public var body: some View {
@@ -32,8 +45,19 @@ struct TestView: View {
                     Spacer()
                 }
             }
-        } //.onChange(of: cancel, { if cancel == true {débit = nil} } )
+        }.task { await load() }
     }
+    private func load() async {
+        isLoading = true
+        defer { isLoading = false }
+        
+        do {
+            paiement = try await repo.paiements.read(id, "P")
+        } catch {
+           paiement = Paiement()
+        }
+    }
+    
     var nav: some View {
         HStack {
             Button("débit", action:{cancel = false ; débit = true})
@@ -52,15 +76,19 @@ struct TestView: View {
 }
 
 struct TestPreview: View {
-    @State var paiement = Paiement()
+    
     @State var cancel = true
     
     var body:some View {
-        TestView($paiement)
+        TestView("1")
     }
 }
     
 
+#Preview {
+    TestPreview().frame(width:900, height:400)
+        
+}
 #Preview {
     TestPreview().frame(width:900, height:400)
         
