@@ -17,7 +17,7 @@ final class PaiementRepository: ObservableObject {
     }
 }
 
-struct PaiementView: View {
+public struct PaiementView: View {
     @StateObject private var repo = PaiementRepository()
     @State var paiement = Paiement()
     @State var débit: Bool
