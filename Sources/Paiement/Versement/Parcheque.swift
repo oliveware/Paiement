@@ -12,15 +12,13 @@ import SwiftUI
 struct ParchequeView : View {
     @Binding var versement: Versement
     
-    @State var typetrace : Typetrace
-    
-     init(_ versement:Binding<Versement>, _ type:Typetrace) {
+    init(_ versement:Binding<Versement>) {
         _versement = versement
-         typetrace = type }
+    }
     
     var body: some View {
             VStack {
-                OperationBancaireView($versement.operation, typetrace)
+                OperationBancaireView($versement.operation)
                 ChequeView(Binding<Cheque> (
                     get: {versement.cheque ?? Cheque()},
                     set: {versement.cheque = $0}

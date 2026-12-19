@@ -1,5 +1,5 @@
 //
-//  TestView.swift
+//  PaiementView.swift
 //  Paiement
 //
 //  Created by Herve Crespel on 16/12/2026.
@@ -20,76 +20,57 @@ final class PaiementRepository: ObservableObject {
 struct PaiementView: View {
     @StateObject private var repo = PaiementRepository()
     @State var paiement = Paiement()
-    @State var débit: Bool?
+    @State var débit: Bool
     @State var cancel = true
     @State private var isLoading = false
-    @State var id:String
+    @State var id:Int?
     
-    public init(_ id:String) {
+    public init(_ id:Int?, _ crédit:Bool) {
         self.id = id
+        débit = !crédit
     }
     
     public var body: some View {
         VStack {
-            if cancel { nav } else {
-                
-                if let débit = débit {
-                    Spacer()
-                    if débit {
-                       Payer($paiement, $cancel)
-                           
-                    } else {
-                        EtrePayé($paiement, $cancel)
-                           
-                    }
-                    Spacer()
-                }
+            Spacer()
+            if débit {
+               Payer($paiement, $cancel)
+            } else {
+                EtrePayé($paiement, $cancel)
             }
+            Spacer()
         }.task { await load() }
     }
     private func load() async {
-        isLoading = true
-        defer { isLoading = false }
-        
-        do {
-            paiement = try await repo.paiements.read(id, "P")
-        } catch {
-           paiement = Paiement()
+        if let id = id {
+            isLoading = true
+            defer { isLoading = false }
+            
+            do {
+                paiement = try await repo.paiements.read(id, "P")
+            } catch {
+                paiement = Paiement()
+            }
         }
     }
-    
-    var nav: some View {
-        HStack {
-            Button("débit", action:{cancel = false ; débit = true})
-                .disabled(débit == true)
-            if let débit = débit {
-                Spacer()
-                Text( débit ? "Dépense" : "Recette")
-                    .font(.title)
-                    .foregroundColor(débit ? .red : .green)
-                Spacer()
-            }
-            Button("crédit", action:{cancel = false ; débit = false})
-                .disabled(débit == false)
-        }.padding(20)
-    }
 }
 
-struct TestPreview: View {
+struct PaiementPreview: View {
     
-    @State var cancel = true
+    @State var id : Int
+    var crédit = true
     
     var body:some View {
-        PaiementView("1")
+        PaiementView(id, crédit)
     }
 }
     
 
-#Preview {
-    PaiementPreview().frame(width:900, height:400)
+#Preview ("crédit"){
+    PaiementPreview(id:1, crédit:true).frame(width:900, height:400)
         
 }
-#Preview {
-    PaiementPreview().frame(width:900, height:400)
+#Preview ("débit"){
+    PaiementPreview(id:2, crédit:false).frame(width:900, height:400)
         
 }

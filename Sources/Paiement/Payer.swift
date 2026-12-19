@@ -39,9 +39,9 @@ public struct Payer: View {
                 Button(action:{edition = true})
                 {Image(systemName: "pencil")}
             }
-        }.onAppear( perform: {if paiement.versements.isEmpty {
+        }/*.onAppear( perform: {if paiement.versements.isEmpty {
             paiement.versements = [Versement()]
-        }})
+        }})*/
     }
     
     var show:some View {

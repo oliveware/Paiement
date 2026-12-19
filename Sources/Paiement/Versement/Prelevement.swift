@@ -10,16 +10,14 @@ import SwiftUI
 
 struct PrelevementView : View {
     @Binding var versement: Versement
-
-    @State var typetrace : Typetrace
     
-     init(_ versement:Binding<Versement>, _ type:Typetrace) {
+    init(_ versement:Binding<Versement>) {
         _versement = versement
-         typetrace = type }
+    }
 
     var body: some View {
             VStack {
-                OperationBancaireView($versement.operation, typetrace)
+                OperationBancaireView($versement.operation)
                 MandatView(Binding<Mandat> (
                     get: {versement.mandat ?? Mandat()},
                     set: {versement.mandat = $0}

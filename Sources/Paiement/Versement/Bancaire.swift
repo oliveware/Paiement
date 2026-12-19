@@ -19,17 +19,20 @@ struct BancaireView : View {
     
     @State private var initial = true
     private var typeversement = TypeVersement.banque
-    @State var typetrace = Typetrace.FB
+
     
     init(_ versement:Binding<Versement>) {
-       _versement = versement }
+        _versement = versement
+    }
 
     var choix: some View {
         VStack {
             Text(typeversement.label).font(.title)
             HStack{
                 ForEach(typeversement.traces, id:\.self) { trace in
-                    Button(action:{typetrace = trace ; initial = false})
+                    Button(action:{
+                        versement.operation.type = trace
+                        initial = false})
                     {Text(trace.label(true)).font(.title2)
                         .foregroundColor( trace.debit ? .pink : .green )}
                 }
@@ -42,7 +45,7 @@ struct BancaireView : View {
             choix
         } else {
             VStack {
-                OperationBancaireView($versement.operation, typetrace)
+                OperationBancaireView($versement.operation)
             }.frame(width:800)
         }
     }

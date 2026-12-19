@@ -12,13 +12,25 @@ struct OperationBancaireView: View {
     @State private var date: JMA
     @State private var montant: Montant
    
-    @State var typetrace : Typetrace
     @State var edition:Bool
     
-    init(_ operation:Binding<OperationBancaire>, _ type:Typetrace)
+    var titrage : String {
+        operation.type?.titre ?? "inconnu"
+    }
+    var débit: Bool {
+        if let type = operation.type {
+            return type.debit
+        } else { return false }
+    }
+    var lookup: Lookup {
+        if let type = operation.type {
+            return type.lookup
+        } else { return .tierseul }
+    }
+    
+    init(_ operation:Binding<OperationBancaire>)
     {
         _operation = operation
-        typetrace = type
         date = JMA(operation.wrappedValue.date)
         montant = Montant(operation.wrappedValue.montant)
         edition = operation.wrappedValue.isNaN
@@ -31,8 +43,8 @@ struct OperationBancaireView: View {
             //Button(action:{typetrace.next()}){Image(systemName: "arrow.left.arrow.right")}
 
             Spacer()
-            Text(typetrace.titre).font(.title)
-                .foregroundColor(typetrace.debit == false ? .green : .pink)
+            Text(titrage).font(.title)
+                .foregroundColor(débit ? .red : .green)
                 .padding()
             Spacer()
         }
@@ -65,15 +77,15 @@ struct OperationBancaireView: View {
                 TextField("motif", text:$operation.motif)
             }
             HStack {
-                if typetrace.debit {
+                if débit {
                     MonCompteView
                     forward.foregroundColor(.pink)
                     MontantEditor($montant)
                         .onChange(of: montant.cents, {operation.montant = montant.cents})
                     forward.foregroundColor(.green)
-                    switch typetrace.lookup {
+                    switch lookup {
                     case .mescomptes:       MonCompteView
-                    case .caisse:           CaisseView
+                    case .caisse, .caissetiers:           CaisseView
                     case .tierseul:         TiersView
                     case .tiersetcomptes:   ComptiersView
                     }
@@ -83,9 +95,9 @@ struct OperationBancaireView: View {
                     MontantEditor($montant)
                         .onChange(of: montant.cents, {operation.montant = montant.cents})
                     backward.foregroundColor(.red)
-                    switch typetrace.lookup {
+                    switch lookup {
                     case .mescomptes:       MonCompteView
-                    case .caisse:           CaisseView
+                    case .caisse, .caissetiers:           CaisseView
                     case .tierseul:         TiersView
                     case .tiersetcomptes:   ComptiersView
                     }
@@ -250,7 +262,7 @@ struct OperationBancairePreview: View {
     @State var operation = OperationBancaire()
 
     var body: some View {
-        OperationBancaireView($operation, .VR)
+        OperationBancaireView($operation)
             .padding()
             .frame(width:700, height:300)
     }

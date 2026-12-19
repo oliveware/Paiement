@@ -14,7 +14,7 @@ public struct OperationBancaire: Codable {
     public static func == (_ a:OperationBancaire, _ b:OperationBancaire) -> Bool {
         a.date == b.date && a.montant == b.montant && a.motif == b.motif
     }
-    
+    var type: Typetrace?
     var date : String
     var moncompte: String = ""
     var motif : String = ""
@@ -44,7 +44,9 @@ public struct OperationBancaire: Codable {
     // transaction interbancaire qui exécute l'opération
     var tid: String?
     
-    init() {date = JMA(Date.now).astring}
+    init() {
+        date = JMA(Date.now).astring
+    }
     
    // var isNaN:Bool {motif == "" && montant.isnul}
     //var checked:Bool {debited != nil && credited != nil}
@@ -58,35 +60,35 @@ public struct OperationBancaire: Codable {
 }
 
 enum Typetrace: String, Codable {
-    case VE = "virement émis"
-    case VR = "virement reçu"
-    case PE = "prélèvement émis"
-    case PR = "prélèvement reçu"
-    case CS = "crédit épargne"
-    case DS = "débit épargne"
-    case BT  = "transfert compte espèces"
-    case RG  = "retrait d'espèces au guichet"
-    case DAB = "retrait DAB"            // ticket DAB
-    case RD  = "retrait devise"
-    case CE = "paiement en espèces"
-    case DE = "recette espèces"
-    case QP = "paiement par chèque"
-    case QR = "recette chèque"
-    case PC = "recette carte"       // ticket fournisseur
-    case DC = "paiement par carte"         // ticket client
-    case CC = "carte créditée"
-    case EC = "carte engagée"       // engagement sans débit (caution)
-    case BA = "achat titres"
-    case BV = "vente titres"
-    case FB = "frais bancaires"
-    case RB = "remboursement"       // par la banque
+    case VE = "VE"
+    case VR = "VR"
+    case PE = "PE"
+    case PR = "PR"
+    case CS = "CS"
+    case DS = "DS"
+    case BT = "BT"
+    case RG = "RG"
+    case DAB = "DAB"            // ticket DAB
+    case RD = "RD"
+    case DE = "DE"
+    case CE = "CE"
+    case QP = "QP"
+    case QR = "QR"
+    case RC = "RC"       // ticket fournisseur
+    case DC = "DC"         // ticket client
+    case CC = "CC"
+    case EC = "EC"       // engagement sans débit (caution)
+    case BA = "BA"
+    case BV = "BV"
+    case FB = "FB"
+    case RB = "RB"       // par la banque
     
     
     var typeversement:TypeVersement {
         switch self {
         case .VE,.VR                : .virement
         case .PE,.PR                : .prelevement
-        case .PC,.CC,.DC,.EC,.DAB   : .carte
+        case .RC,.CC,.DC,.EC,.DAB   : .carte
         case .CS, .DS, .BT          : .transfert
         case .QP,.QR                : .cheque
         case .RG,.RD,.DE,.CE        : .especes
@@ -95,14 +97,37 @@ enum Typetrace: String, Codable {
         }
     }
     var titre : String {
-        rawValue
+        switch self {
+        case .VE : "virement émis"
+        case .VR : "virement reçu"
+        case .PE : "prélèvement émis"
+        case .PR : "prélèvement reçu"
+        case .CS : "crédit épargne"
+        case .DS : "débit épargne"
+        case .BT  : "transfert compte espèces"
+        case .RG  : "retrait d'espèces au guichet"
+        case .DAB : "retrait DAB"            // ticket DAB
+        case .RD  : "retrait devise"
+        case .DE : "paiement en espèces"
+        case .CE : "recette espèces"
+        case .QP : "paiement par chèque"
+        case .QR : "recette chèque"
+        case .RC : "recette carte"       // ticket fournisseur
+        case .DC : "paiement par carte"         // ticket client
+        case .CC : "carte créditée"
+        case .EC : "carte engagée"       // engagement sans débit (caution)
+        case .BA : "achat titres"
+        case .BV : "vente titres"
+        case .FB : "frais bancaires"
+        case .RB : "remboursement"
+        }
     }
    func label(_ debit:Bool) -> String {
         switch self {
         case .VE,.PE, .QP   : return "émis"
         case .VR,.PR, .QR, .CE   : return "reçu"
-        case .CS, .PC       : return "crédit"
-        case .DS,.DC        : return "débit"
+        case .CS, .RC       : return "crédit"
+        case .DS, .DC        : return "débit"
         case .RG            : return "guichet"
         case .DAB           : return "distributeur"
         case .RD            : return "devise"
@@ -122,20 +147,21 @@ enum Typetrace: String, Codable {
     
     var debit:Bool {
         switch self {
-        case .VE,.PE,.DS,.RG,.DAB,.QP,.DC,.FB,.EC,.BA,.RD,.CE: true
+        case .VE,.PE,.DS,.RG,.DAB,.QP,.DC,.FB,.EC,.BA,.RD,.DE: true
         default:false
         }
     }
     var lookup:  Lookup {
         switch self {
-        case .VR,.PC, .DC,.CC,.EC,.QP,.QR,.FB,.RB,.CE : .tierseul
+        case .VR,.RC, .DC,.CC,.EC,.QP,.QR,.FB,.RB : .tierseul
         case .CS,.DS,.BT,.BA,.BV: .mescomptes
-        case .RD,.RG,.DAB,.CE, .DE :.caisse
+        case .RD,.RG,.DAB, .DE :.caisse
+        case .CE: .caissetiers
         default: .tiersetcomptes      // tiers et compte
         }
     }
 }
 
 enum Lookup {
-    case mescomptes, tierseul, tiersetcomptes, caisse
+    case mescomptes, tierseul, tiersetcomptes, caisse, caissetiers
 }

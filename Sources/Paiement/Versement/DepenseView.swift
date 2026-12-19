@@ -10,12 +10,15 @@ import Putex
 
 
 struct DepenseView: View {
-    @State private var selection: TypeVersement = .vide
+    @State private var selection: TypeVersement
     @Binding var versement: Versement
     @Binding var cancel: Bool
     
     init(_ versement:Binding<Versement>, _ cancel:Binding<Bool>) {
         _versement = versement
+        if let type = versement.wrappedValue.operation.type {
+            selection = type.typeversement
+        } else { selection = .vide }
         _cancel = cancel
     }
     
@@ -26,16 +29,30 @@ struct DepenseView: View {
             }
             HStack (spacing:25){
                 Spacer()
-                Button(action:{selection = .prelevement})
+                Button(action:{
+                    selection = .prelevement
+                    versement.operation.type = .PE
+                })
                 {Label("Prélèvement", systemImage: "airport.express")}.buttonStyle(.plain)
-                Button(action:{selection = .virement})
+                Button(action:{
+                    selection = .virement
+                    versement.operation.type = .VE
+                })
                 {Label("Virement", systemImage: "keyboard")}.buttonStyle(.plain)
-                Button(action:{selection = .carte})
+                Button(action:{
+                    selection = .carte
+                    versement.operation.type = .DC
+                })
                 {Label("Carte", systemImage: "creditcard")}.buttonStyle(.plain)
-                
-                Button(action:{selection = .cheque})
+                Button(action:{
+                    selection = .cheque
+                    versement.operation.type = .QP
+                })
                 { Label("Cheque", systemImage: "pencil.line")}.buttonStyle(.plain)
-                Button(action:{selection = .especes})
+                Button(action:{
+                    selection = .especes
+                    versement.operation.type = .CE
+                })
                 {Label("Expèces", systemImage: "banknote")}.buttonStyle(.plain)
                 Spacer()
                 /*
@@ -57,17 +74,17 @@ struct DepenseView: View {
             VStack {
                 switch selection {
                 case .prelevement:
-                    PrelevementView($versement, .PE)
+                    PrelevementView($versement)
                 case .virement:
-                    VirementView($versement, .VE)
+                    VirementView($versement)
                 case .carte:
-                    ParcarteView($versement, .DC)
+                    ParcarteView($versement)
                 case .transfert:
-                    TransfertView($versement, .DS)
+                    TransfertView($versement)
                 case .cheque:
-                    ParchequeView($versement, .QP)
+                    ParchequeView($versement)
                 case .especes:
-                    EnespecesView($versement, .CE)
+                    EnespecesView($versement)
                 case .banque:
                     BancaireView($versement)
                 case .bourse:

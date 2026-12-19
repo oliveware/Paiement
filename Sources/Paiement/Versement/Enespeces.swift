@@ -11,16 +11,14 @@ import SwiftUI
 
 struct EnespecesView : View {
     @Binding var versement: Versement
+
     
-    @State var typetrace : Typetrace
-    
-     init(_ versement:Binding<Versement>, _ type:Typetrace) {
-        _versement = versement
-         typetrace = type }
+     init(_ versement:Binding<Versement>) {
+        _versement = versement }
     
     var body: some View {
             VStack {
-                OperationBancaireView($versement.operation, typetrace)
+                OperationBancaireView($versement.operation)
                // CaisseView($parcheque.cheque)
             }.frame(width:800)
     }

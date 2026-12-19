@@ -16,7 +16,7 @@ struct Versement: Codable {
         return a.operation == b.operation
     }
     
-    var operation = OperationBancaire()
+    var operation : OperationBancaire
     var ticket : TicketCarte?
     var cheque: Cheque?
     var mandat: Mandat?
@@ -24,7 +24,9 @@ struct Versement: Codable {
     var datevaleur: JMA?
     
     
-    init() {}
+    init() {
+        operation = OperationBancaire()
+    }
     
     
     var isNaN: Bool {  operation.isNaN}
@@ -50,10 +52,10 @@ enum TypeVersement: Hashable {
         switch self {
         case .prelevement : return [Typetrace.PE,.PR]
         case .virement :    return [Typetrace.VE,.VR]
-        case .carte :       return [Typetrace.PC,.DC,.CC,.EC,.DAB]
+        case .carte :       return [Typetrace.RC,.DC,.CC,.EC,.DAB]
         case .transfert :   return [Typetrace.CS,.DS, .BT]
         case .cheque:       return [Typetrace.QP,.QR]
-        case .especes:      return [Typetrace.RG,.RD,.DE]
+        case .especes:      return [Typetrace.RG,.RD,.DE,.CE]
         case .bourse:       return [Typetrace.BA,.BV]
         case .banque:       return [Typetrace.FB,.RB]
         case .vide: return []

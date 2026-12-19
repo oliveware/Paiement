@@ -9,16 +9,14 @@ import Putex
 
 struct TransfertView : View {
     @Binding var versement: Versement
-    
-    @State var typetrace = Typetrace.CS
 
-     init(_ versement:Binding<Versement>, _ type:Typetrace) {
+    init(_ versement:Binding<Versement>) {
         _versement = versement
-         typetrace = type }
+    }
     
     var body: some View {
             VStack {
-                OperationBancaireView($versement.operation, typetrace)
+                OperationBancaireView($versement.operation)
                 JMAPicker(Binding<JMA> (
                     get: {versement.datevaleur ?? JMA(Date.now)},
                     set: {versement.datevaleur = $0}

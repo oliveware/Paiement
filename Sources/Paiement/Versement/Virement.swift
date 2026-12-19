@@ -9,16 +9,14 @@ import SwiftUI
 
 struct VirementView : View {
     @Binding var versement: Versement
-
-    @State var typetrace : Typetrace
     
-     init(_ versement:Binding<Versement>, _ type:Typetrace) {
+    init(_ versement:Binding<Versement>) {
         _versement = versement
-         typetrace = type }
+    }
     
     var body: some View {
             VStack {
-                OperationBancaireView($versement.operation, typetrace)
+                OperationBancaireView($versement.operation)
             }.frame(width:800)
     }
 }

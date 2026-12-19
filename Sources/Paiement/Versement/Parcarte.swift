@@ -11,19 +11,22 @@ import SwiftUI
 struct ParcarteView : View {
     @Binding var versement: Versement
     
-    @State var typetrace : Typetrace
+    init(_ versement:Binding<Versement>) {
+        _versement = versement }
     
-    init(_ versement:Binding<Versement>, _ type:Typetrace) {
-        _versement = versement
-        typetrace = type }
+    var débit: Bool {
+        if let type = versement.operation.type {
+            return type.debit
+        } else { return false }
+    }
     
     var body: some View {
             VStack {
-                OperationBancaireView($versement.operation, typetrace)
+                OperationBancaireView($versement.operation)
                 TicketCarteView(Binding<TicketCarte> (
                     get: {versement.ticket ?? TicketCarte()},
                     set: {versement.ticket = $0}
-                    ), typetrace.debit)
+                ), débit)
             }.frame(width:800)
     }
 }

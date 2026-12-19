@@ -10,12 +10,15 @@ import SwiftUI
 
 
 struct RecetteView: View {
-    @State private var selection: TypeVersement = .vide
+    @State private var selection: TypeVersement
     @Binding var versement: Versement
     @Binding var cancel: Bool
     
     init(_ versement:Binding<Versement>, _ cancel:Binding<Bool>) {
         _versement = versement
+        if let type = versement.wrappedValue.operation.type {
+            selection = type.typeversement
+        } else { selection = .vide }
         _cancel = cancel
     }
     
@@ -26,16 +29,31 @@ struct RecetteView: View {
             }
             HStack (spacing:25){
                 Spacer()
-                Button(action:{selection = .prelevement})
+                Button(action:{
+                    selection = .prelevement
+                    versement.operation.type = .PR
+                })
                 {Label("Prélèvement", systemImage: "airport.express")}.buttonStyle(.plain)
-                Button(action:{selection = .virement})
+                Button(action:{
+                    selection = .virement
+                    versement.operation.type = .VR
+                })
                 {Label("Virement", systemImage: "keyboard")}.buttonStyle(.plain)
-                Button(action:{selection = .carte})
+                Button(action:{
+                    selection = .carte
+                    versement.operation.type = .RC
+                })
                 {Label("Carte", systemImage: "creditcard")}.buttonStyle(.plain)
                 
-                Button(action:{selection = .cheque})
+                Button(action:{
+                    selection = .cheque
+                    versement.operation.type = .QR
+                })
                 { Label("Cheque", systemImage: "pencil.line")}.buttonStyle(.plain)
-                Button(action:{selection = .especes})
+                Button(action:{
+                    selection = .especes
+                    versement.operation.type = .DE
+                })
                 {Label("Expèces", systemImage: "banknote")}.buttonStyle(.plain)
                 Spacer()
                 /*
@@ -50,23 +68,23 @@ struct RecetteView: View {
         }
     }
     var body:some View {
-        if versement.isNaN && selection == .vide {
+        if selection == .vide {
             choix
         } else {
             VStack {
                 switch selection {
                 case .prelevement:
-                    PrelevementView($versement, .PR)
+                    PrelevementView($versement)
                 case .virement:
-                    VirementView($versement, .VR)
+                    VirementView($versement)
                 case .carte:
-                    ParcarteView($versement, .PC)
+                    ParcarteView($versement)
                 case .transfert:
-                    TransfertView($versement, .DS)
+                    TransfertView($versement)
                 case .cheque:
-                    ParchequeView($versement, .QR)
+                    ParchequeView($versement)
                 case .especes:
-                    EnespecesView($versement, .DE)
+                    EnespecesView($versement)
                     
                 default:
                     Text("type de versement inconnu")
