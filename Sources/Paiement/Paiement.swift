@@ -51,8 +51,8 @@ public struct Paiement : Identifiable, Codable {
     //var modele : Versement?
     
     public init(_ facture:Justificatif? = nil){
-        let code = Coderef.newcode(.payment)
-        id = code
+      //  let code = Coderef.newcode(.payment)
+      //  id = code
         justificatif = facture ?? Justificatif()
     }
     
