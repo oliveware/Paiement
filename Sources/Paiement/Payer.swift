@@ -69,7 +69,7 @@ public struct Payer: View {
             if let id = paiement.id {
                 done = try await repo.update(id, paiement, "P")
             } else {
-                paiement.id = try await repo.create(paiement, "P")
+                paiement.id = try await repo.create(paiement, "P") 
             }
         } catch {
             print( error.localizedDescription)

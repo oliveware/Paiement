@@ -27,7 +27,7 @@ public struct Paiement : Identifiable, Codable {
         }
     }
     
-    public var id: String?
+    public var id: Int?
     var justificatif : Justificatif
     // le motif est dans je justificatif ou dans le premier versement
     public var motif: String {

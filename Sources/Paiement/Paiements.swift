@@ -12,7 +12,7 @@ struct ReferentielPaiement {
     // paiements monoversements
     var versements:[Versement]
     
-    func find(_ id:String) -> Paiement? {
+    func find(_ id:Int) -> Paiement? {
         var found: Paiement?
         for paiement in paiements {
             if id == paiement.id { found = paiement}
