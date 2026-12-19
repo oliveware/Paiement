@@ -17,7 +17,7 @@ final class PaiementRepository: ObservableObject {
     }
 }
 
-struct TestView: View {
+struct PaiementView: View {
     @StateObject private var repo = PaiementRepository()
     @State var paiement = Paiement()
     @State var débit: Bool?
@@ -80,16 +80,16 @@ struct TestPreview: View {
     @State var cancel = true
     
     var body:some View {
-        TestView("1")
+        PaiementView("1")
     }
 }
     
 
 #Preview {
-    TestPreview().frame(width:900, height:400)
+    PaiementPreview().frame(width:900, height:400)
         
 }
 #Preview {
-    TestPreview().frame(width:900, height:400)
+    PaiementPreview().frame(width:900, height:400)
         
 }
